@@ -41,3 +41,4 @@ Opening `index.html` directly from disk also works in most browsers.
 - Link the Resume button to a hosted PDF
 - Deploy with GitHub Pages (Settings → Pages → deploy from `main`)
 # rito-s-portfolio
+# rito-s-portfolio
