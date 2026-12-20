@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arcade concept - Diptadip Barai</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0e1a}
+a{color:#ffb340}a:hover{color:#ffd28a}
+.px{font-family:'Press Start 2P',monospace}
+.tile{transition:transform .12s}
+.tile:hover{transform:translateY(-3px)}
+.opt:hover{border-color:#ffb340 !important}
+@keyframes blink{50%{opacity:0}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.blink{animation:blink 1s steps(1) infinite}
+.bob{animation:bob 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.blink,.bob{animation:none}.tile{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0b0e1a; color: #e6e9f5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; box-sizing: border-box; padding: 20px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px">
+
+<sc-if value="{{isTitle}}" hint-placeholder-val="{{ true }}">
+<div style="min-height: 820px; border: 4px solid #39ff88; border-radius: 6px; background-color: #0d2a1f; background-image: linear-gradient(#123a2b 1px, transparent 1px), linear-gradient(90deg, #123a2b 1px, transparent 1px); background-size: 32px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 40px 20px; box-sizing: border-box; text-align: center">
+<div class="px" style="color: #ffb340; font-size: 12px; letter-spacing: 2px">DIPTADIP BARAI PRESENTS</div>
+<h1 class="px" style="margin: 0; font-size: 44px; line-height: 1.4; color: #39ff88; max-width: 900px">HARDWARE ENGINEER SIMULATOR</h1>
+<p style="margin: 0; max-width: 620px; line-height: 1.7; color: #c7d3cc">Clear 8 real missions from my embedded career. Each bug you fix unlocks the project behind it.</p>
+<div class="bob" style="display: flex; gap: 10px; align-items: flex-end" aria-hidden="true">
+<div class="px" style="width: 64px; height: 44px; background: #1b1f33; border: 3px solid #39ff88; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #39ff88; font-size: 11px">nRF</div>
+<div style="width: 44px; height: 64px; background: #2a2010; border: 3px solid #ffb340; border-radius: 4px"></div>
+<div class="px" style="width: 64px; height: 44px; background: #1b1f33; border: 3px solid #4cc9f0; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #4cc9f0; font-size: 11px">ESP</div>
+</div>
+<button onClick="{{start}}" class="px" style="padding: 18px 30px; background: #39ff88; color: #0b0e1a; border: none; border-radius: 4px; font-size: 16px; cursor: pointer">PRESS START<span class="blink">_</span></button>
+<div style="display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; font-size: 13px; color: #9aa6c4"><span>PLAYER 1: Embedded Firmware &amp; Hardware Engineer</span><span>SAVE: 3 yrs XP · Kolkata</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ false }}">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 14px 18px; border: 3px solid #2b3252; border-radius: 6px; background: #12162a">
+<div class="px" style="color: #39ff88; font-size: 13px">D.BARAI</div>
+<div class="px" style="color: #ffb340; font-size: 13px">LV {{level}}</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; color: #9aa6c4"><span>XP {{xp}} / 1000</span><span>MISSIONS {{cleared}} / 8</span></div>
+<div style="height: 14px; background: #1f2440; border: 2px solid #2b3252"><div style="{{xpBar}}"></div></div>
+</div>
+<button onClick="{{toggleInv}}" style="padding: 10px 14px; background: #1b1f33; color: #e6e9f5; border: 2px solid #4cc9f0; border-radius: 4px; font-family: inherit; cursor: pointer">Inventory</button>
+<button onClick="{{goMap}}" style="padding: 10px 14px; background: #1b1f33; color: #e6e9f5; border: 2px solid #2b3252; border-radius: 4px; font-family: inherit; cursor: pointer">Lab map</button>
+<a href="#" style="padding: 10px 14px; border: 2px solid #ffb340; border-radius: 4px; text-decoration: none">Resume.pdf</a>
+</header>
+
+<sc-if value="{{showInv}}" hint-placeholder-val="{{ false }}">
+<section style="border: 3px solid #4cc9f0; border-radius: 6px; background: #10172b; padding: 18px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="px" style="margin: 0; font-size: 13px; color: #4cc9f0">SKILLS</h2>
+<sc-for list="{{skills}}" as="s" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px"><span style="flex: 0 0 200px">{{s.name}}</span><div style="flex: 1; height: 10px; background: #1f2440"><div style="{{s.bar}}"></div></div></div>
+</sc-for>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<h2 class="px" style="margin: 0; font-size: 13px; color: #4cc9f0">TOOLBELT</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="9">
+<div style="border: 2px solid #2b3252; border-radius: 4px; padding: 8px; font-size: 12px; text-align: center">{{t}}</div>
+</sc-for>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<section style="border: 4px solid #2b3252; border-radius: 6px; background-color: #0f1324; background-image: linear-gradient(#171c33 2px, transparent 2px), linear-gradient(90deg, #171c33 2px, transparent 2px); background-size: 40px 40px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline">
+<h2 class="px" style="margin: 0; font-size: 16px; color: #ffb340">THE LAB</h2>
+<span style="color: #9aa6c4; font-size: 13px">Pick a station. Green = cleared.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{stations}}" as="st" hint-placeholder-count="8">
+<button class="tile" onClick="{{st.open}}" style="{{st.style}}">
+<span style="display: flex; justify-content: space-between; font-size: 12px"><span class="px" style="font-size: 10px; color: #ffb340">{{st.zone}}</span><span>{{st.badge}}</span></span>
+<span class="px" style="font-size: 13px; line-height: 1.6; color: #e6e9f5; text-align: left">{{st.name}}</span>
+<span style="font-size: 12px; color: #9aa6c4; text-align: left; line-height: 1.5">{{st.teaser}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isRoom}}" hint-placeholder-val="{{ false }}">
+<section style="border: 4px solid #4cc9f0; border-radius: 6px; background: #0f1324; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: baseline">
+<h2 class="px" style="margin: 0; font-size: 14px; color: #4cc9f0">{{m.zone}}</h2>
+<span style="font-size: 12px; color: #9aa6c4">Click the room, then walk with arrow keys / WASD</span>
+</div>
+<div tabIndex="0" onKeyDown="{{onKey}}" aria-label="Lab room. Use arrow keys or W A S D to walk." style="height: 470px; outline: none; border: 2px solid #2b3252; border-radius: 6px; background: #0a0d18; perspective: 1400px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer">
+<div style="{{planeStyle}}">
+<div style="{{wallBack}}">{{m.zone}}</div>
+<div style="{{wallLeft}}"></div>
+<sc-for list="{{objs}}" as="ob" hint-placeholder-count="4">
+<div style="{{ob.wrap}}">
+<div style="{{ob.top}}">{{ob.code}}</div>
+<div style="{{ob.front}}"></div>
+<div style="{{ob.side}}"></div>
+</div>
+</sc-for>
+<div style="{{player.wrap}}">
+<div style="{{player.top}}"></div>
+<div style="{{player.front}}"></div>
+<div style="{{player.side}}"></div>
+</div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="px" style="font-size: 11px; color: #ffb340">SKILLS FOUND {{seenCount}} / {{objCount}}</div>
+<div style="border: 3px solid #2b3252; background: #12162a; padding: 16px; min-height: 150px; display: flex; flex-direction: column; gap: 8px">
+<sc-if value="{{hasNear}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 12px; color: #4cc9f0">INSPECTING · {{near.name}}</div>
+<div class="px" style="font-size: 13px; line-height: 1.6; color: #39ff88">{{near.skill}}</div>
+<div style="line-height: 1.6">{{near.use}}</div>
+</sc-if>
+<sc-if value="{{noNear}}" hint-placeholder-val="{{ true }}">
+<div style="color: #9aa6c4; line-height: 1.6">Walk up to a glowing machine to see which skill it took.</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{legend}}" as="lg" hint-placeholder-count="4">
+<div style="display: flex; gap: 8px; font-size: 13px; color: {{lg.color}}"><span>{{lg.mark}}</span><span>{{lg.name}}</span></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; align-self: center">
+<span></span><button onClick="{{up}}" aria-label="Walk up" style="height: 48px; background: #1b1f33; color: #e6e9f5; border: 2px solid #4cc9f0; border-radius: 4px; cursor: pointer">&#9650;</button><span></span>
+<button onClick="{{left}}" aria-label="Walk left" style="height: 48px; background: #1b1f33; color: #e6e9f5; border: 2px solid #4cc9f0; border-radius: 4px; cursor: pointer">&#9664;</button>
+<button onClick="{{down}}" aria-label="Walk down" style="height: 48px; background: #1b1f33; color: #e6e9f5; border: 2px solid #4cc9f0; border-radius: 4px; cursor: pointer">&#9660;</button>
+<button onClick="{{right}}" aria-label="Walk right" style="height: 48px; background: #1b1f33; color: #e6e9f5; border: 2px solid #4cc9f0; border-radius: 4px; cursor: pointer">&#9654;</button>
+</div>
+<button onClick="{{toMission}}" class="px" style="padding: 14px; background: #ffb340; color: #0b0e1a; border: none; border-radius: 4px; font-size: 11px; cursor: pointer">TAKE THE MISSION &gt;</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isMission}}" hint-placeholder-val="{{ false }}">
+<section style="border: 4px solid #ffb340; border-radius: 6px; background: #12162a; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="px" style="font-size: 11px; color: #ffb340">MISSION · {{m.zone}}</div>
+<h2 class="px" style="margin: 0; font-size: 20px; line-height: 1.6; color: #39ff88">{{m.name}}</h2>
+<div style="border: 2px solid #2b3252; background: #0b0e1a; padding: 16px; line-height: 1.7"><span style="color: #ff8a8a">BUG REPORT:</span> {{m.bug}}</div>
+<div class="px" style="font-size: 11px; color: #9aa6c4">CHOOSE YOUR FIX</div>
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+<button class="opt" onClick="{{o.pick}}" style="{{o.style}}">{{o.text}}</button>
+</sc-for>
+<sc-if value="{{wrong}}" hint-placeholder-val="{{ false }}">
+<div style="border: 2px solid #ff6b6b; background: #2a1216; padding: 14px; line-height: 1.6"><span class="px" style="font-size: 11px; color: #ff8a8a">MAGIC SMOKE!</span> That doesn't fix it. Hint: {{m.hint}}</div>
+</sc-if>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{solved}}" hint-placeholder-val="{{ false }}">
+<div style="border: 3px solid #39ff88; background: #0d2a1f; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div class="px" style="font-size: 12px; color: #39ff88">MISSION COMPLETE +125 XP</div>
+<div style="font-size: 12px; color: #ffb340">UNLOCKED: {{m.kind}}</div>
+<h3 style="margin: 0; font-size: 18px; color: #f2f5ff">{{m.title}}</h3>
+<sc-for list="{{m.out}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; gap: 8px; line-height: 1.5"><span style="color: #39ff88">&gt;</span><span>{{l}}</span></div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{m.tags}}" as="t" hint-placeholder-count="3"><span style="padding: 4px 8px; background: #123a2b; font-size: 12px">+ {{t}}</span></sc-for>
+</div>
+<button onClick="{{goMap}}" class="px" style="padding: 14px; background: #39ff88; color: #0b0e1a; border: none; border-radius: 4px; font-size: 11px; cursor: pointer">BACK TO LAB &gt;</button>
+</div>
+</sc-if>
+<sc-if value="{{notSolved}}" hint-placeholder-val="{{ true }}">
+<div style="border: 3px dashed #2b3252; padding: 18px; color: #9aa6c4; line-height: 1.7; min-height: 200px; display: flex; align-items: center; justify-content: center; text-align: center">Project file locked. Fix the bug to unlock the real story, results and skills.</div>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<section style="border: 4px solid #39ff88; border-radius: 6px; background: #0d2a1f; padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<div class="px" style="font-size: 12px; color: #ffb340">ALL 8 MISSIONS CLEARED</div>
+<h2 class="px" style="margin: 0; font-size: 28px; line-height: 1.5; color: #39ff88">ENGINEER READY FOR HIRE</h2>
+<p style="margin: 0; max-width: 600px; line-height: 1.7">3 years of firmware, wireless, board bring-up and edge AI. Open to remote firmware, hardware, R&amp;D and robotics roles.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #c7d3cc">
+<span>IEEE EDKCON 2026 paper · Scopus journal paper 2024</span>
+<span>Software copyright SW-20154/2025 · Best Project Award 2024</span>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="mailto:diptadipbaral20@gmail.com" class="px" style="padding: 14px 18px; background: #39ff88; color: #0b0e1a; text-decoration: none; border-radius: 4px; font-size: 11px">HIRE ME</a>
+<a href="https://github.com/RITO20" style="padding: 12px 16px; border: 2px solid #ffb340; border-radius: 4px; text-decoration: none">GitHub</a>
+<a href="https://www.linkedin.com/in/diptadip-baral-36af74211" style="padding: 12px 16px; border: 2px solid #ffb340; border-radius: 4px; text-decoration: none">LinkedIn</a>
+<button onClick="{{restart}}" style="padding: 12px 16px; background: transparent; color: #e6e9f5; border: 2px solid #2b3252; border-radius: 4px; font-family: inherit; cursor: pointer">New game</button>
+</div>
+</section>
+</sc-if>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { screen:'title', id:null, picked:null, done:[], inv:false, px:0, py:5, seen:{} }; }
+  renderVals() {
+    const M = [
+      { id:'ble', zone:'FIRMWARE BENCH', name:'Ghost Pixels', teaser:'Images over BLE arrive broken.', bug:'Camera images reach the phone app over BLE, but some arrive corrupted and nobody notices.', a:['Crank BLE TX power to max','Frame data in chunks, CRC16 every chunk, verify the JPEG before accepting','Switch the whole product to Wi-Fi'], ok:1, hint:'catch bad data, do not just shout louder.', kind:'WORK · EzeRx Health Tech', title:'BLE image transfer for a medical device', out:['Chunk framing with CRC16 per chunk','JPEG integrity check before accept','Firmware on nRF52840 + ESP32-S3'], tags:['C','BLE','nRF52840'] },
+      { id:'cam', zone:'OPTICS BENCH', name:'Colour Chaos', teaser:'Every camera sees a different world.', bug:'The same scene looks a different colour on every unit off the line.', a:['Add a colour filter in the phone app','Lock auto white balance, tune gamma + colour matrix, calibrate each unit','Swap to a pricier sensor'], ok:1, hint:'fix it at the sensor registers.', kind:'WORK · EzeRx Health Tech', title:'OV5640 register-level tuning', out:['AWB locking','Gamma curve + colour correction matrix','Per-unit sensor calibration'], tags:['OV5640','Registers'] },
+      { id:'imx', zone:'BRING-UP STATION', name:'Silent Board', teaser:'A new Linux board, first power-on.', bug:'A custom i.MX8M Mini board needs to boot Linux and run its RAM reliably.', a:['Ship it and patch later','Review LPDDR4 length/timing matching, check pinout + device tree vs schematic, build with Yocto','Add a bigger heatsink'], ok:1, hint:'start from the schematic and the DDR routing.', kind:'WORK · EzeRx Health Tech', title:'Custom i.MX8M Mini bring-up', out:['Yocto + devtool build setup','Device tree + pinout review vs schematic','PCB review for LPDDR4 timing'], tags:['Yocto','i.MX8M','LPDDR4'] },
+      { id:'ind', zone:'FACTORY FLOOR', name:'Old Machines', teaser:'Legacy gear that will not talk.', bug:'Legacy machines speak RS485 and CAN. The dashboard needs them online.', a:['Replace every machine','Write gateway firmware bridging RS485/CAN to Ethernet and the cloud','Log readings by hand'], ok:1, hint:'translate, do not replace.', kind:'WORK · HOMET Solutions', title:'Industrial IoT automation', out:['STM32 / ESP32 / AVR firmware','UART, CAN, RS232, RS485, Ethernet, LoRa','Raspberry Pi gateways'], tags:['CAN','RS485','STM32'] },
+      { id:'lora', zone:'OPEN FIELD', name:'No Signal Farm', teaser:'Sensors kilometres from Wi-Fi.', bug:'Crop sensors are spread across a farm with no Wi-Fi and patchy internet.', a:['Run a Wi-Fi mesh across the fields','LoRaWAN nodes + a Pi gateway with 30-day local storage','Pair every sensor over Bluetooth'], ok:1, hint:'long range, low power.', kind:'PROJECT · College', title:'LoRaWAN crop health network', out:['pH, TDS, soil moisture, load cell sensors','Pi dashboard + alerts','Works offline for 30 days'], tags:['LoRaWAN','SX1278'] },
+      { id:'ai', zone:'AI LAB', name:'Tiny Brain', teaser:'Vision on a few hundred KB of RAM.', bug:'Run object detection on an ESP32-CAM, which has almost no memory.', a:['Run full YOLO on the chip','Train a FOMO model, quantize it, deploy with TensorFlow Lite Micro','Stream every frame to the cloud'], ok:1, hint:'smaller model, smarter numbers.', kind:'PROJECT · Personal', title:'On-device object detection', out:['COCO data curated with FiftyOne','FOMO sized for ESP32 memory','No Edge Impulse'], tags:['TFLM','FOMO','QAT'] },
+      { id:'disp', zone:'MAKER DESK', name:'Frozen Screen', teaser:'The TFT refuses to draw.', bug:'On the ESP32-C3, the hardware SPI driver misbehaves with the TFT display.', a:['Write a custom software-SPI display driver','Give up on the display','Move to a bigger MCU'], ok:0, hint:'if the driver fails, write your own.', kind:'PROJECT · Personal (GitHub)', title:'Holo display + OctoPrint dashboard', out:['Software-SPI driver','KiCad PCB + FreeCAD enclosure','Wi-Fi 3D printer dashboard'], tags:['ESP32-C3','KiCad','FreeCAD'] },
+      { id:'jet', zone:'HANGAR', name:'Sick Engine', teaser:'Spot failing sensors offline.', bug:'Detect failing turbofan engine sensors without relying on the cloud.', a:['Wait for the engine to fail','LSTM fault detection + Random Forest red/yellow/green alerts on the edge','Upload all data nightly'], ok:1, hint:'learn the time series, decide locally.', kind:'PROJECT · Personal', title:'Turbofan sensor fault detection', out:['LSTM fault detection + isolation','Random Forest alert levels','NASA C-MAPSS data'], tags:['LSTM','TensorFlow'] }
+    ];
+    const O = {
+      ble:[['nRF52840 board','NRF','Embedded C firmware','Wrote the device firmware on nRF52840 and ESP32-S3.','#39ff88'],['BLE antenna','BLE','Bluetooth Low Energy','Custom protocol to move camera images to the phone app.','#4cc9f0'],['Checksum unit','CRC','Chunk framing + CRC16','Every chunk checked, and the JPEG verified before it is accepted.','#ffb340'],['Logic analyser','SPI','SPI / I2C / UART drivers','Drivers for sensors, flash, displays and SD storage.','#c792ea']],
+      cam:[['OV5640 camera','CAM','Register-level sensor tuning','Configured the sensor directly through its registers.','#39ff88'],['Colour chart','CCM','Gamma + colour matrix','Tuned the gamma curve and colour correction matrix.','#ffb340'],['Calibration rig','CAL','Per-unit calibration','Locked white balance and calibrated each unit.','#4cc9f0']],
+      imx:[['i.MX8M Mini board','IMX','ARM Cortex-A53 / M4','Supported bring-up of a custom quad-core board.','#39ff88'],['Schematic desk','SCH','Schematic + pinout review','Checked pinout and device tree against the schematic.','#ffb340'],['Layout screen','DDR','LPDDR4 layout review','Reviewed length, timing and latency matching.','#c792ea'],['Build server','YOC','Yocto + devtool','Set up the Embedded Linux build.','#4cc9f0']],
+      ind:[['MCU rack','MCU','STM32 / ESP32 / AVR','Industrial automation firmware across three families.','#39ff88'],['Field cabinet','485','RS232 / RS485','Wired links to legacy equipment.','#ffb340'],['CAN bus','CAN','CAN bus','Machine-to-controller communication.','#c792ea'],['Pi gateway','PI','Raspberry Pi + Linux','Gateways bringing equipment online to the cloud.','#4cc9f0']],
+      lora:[['LoRa node','SX','LoRaWAN (SX1278)','Long-range links across the farm.','#39ff88'],['Sensor stake','PH','Sensor integration','pH, TDS, soil moisture, load cell and DHT11.','#ffb340'],['Pi gateway','PI','Dashboard + KNN alerts','Live dashboard with health prediction and alerts.','#4cc9f0'],['Storage box','DB','Offline storage','30 days of local data for offline access.','#c792ea']],
+      ai:[['Dataset terminal','DAT','COCO + FiftyOne','Curated training data without manual labelling.','#ffb340'],['Training rig','TF','TensorFlow / FOMO','Trained a FOMO detector sized for the chip.','#39ff88'],['Quantiser','INT8','Quantization (QAT)','Shrank the model to fit ESP32 memory.','#c792ea'],['ESP32-CAM','CAM','TensorFlow Lite Micro','Deployed and ran detection on the device.','#4cc9f0']],
+      disp:[['ESP32-C3 board','C3','ESP32-C3 firmware','Real-time accelerometer bars, reticle and graph.','#39ff88'],['TFT display','SPI','Software-SPI driver','Wrote my own driver when hardware SPI failed.','#ffb340'],['KiCad desk','PCB','KiCad schematic + PCB','Designed the board myself.','#4cc9f0'],['3D printer','CAD','FreeCAD + OctoPrint','Printed enclosure and a Wi-Fi printer dashboard.','#c792ea']],
+      jet:[['Engine stand','ENG','NASA C-MAPSS telemetry','Multivariate turbofan sensor data.','#ffb340'],['LSTM terminal','LSTM','LSTM (TensorFlow)','Sensor fault detection and isolation.','#39ff88'],['Alert panel','RF','Random Forest','Red / yellow / green health alerts.','#c792ea'],['Edge box','EDG','Edge inference','Designed to run offline, without the cloud.','#4cc9f0']]
+    };
+    const POS = [[2,1],[5,1],[1,3],[6,3]];
+    const s = this.state, done = s.done, set = (o) => this.setState(o);
+    const m = M.find(x => x.id === s.id) || M[0];
+    const solved = s.picked === m.ok || done.indexOf(m.id) > -1;
+    const T = 64, W = 8, Hn = 6;
+    const list = (O[m.id] || []).map((o, i) => ({ name:o[0], code:o[1], skill:o[2], use:o[3], color:o[4], x:POS[i][0], y:POS[i][1], i }));
+    const seen = s.seen[m.id] || [];
+    const adj = list.filter(o => Math.abs(o.x - s.px) + Math.abs(o.y - s.py) === 1);
+    const near = adj[0] || null;
+    const move = (dx, dy) => {
+      const nx = s.px + dx, ny = s.py + dy;
+      if (nx < 0 || ny < 0 || nx >= W || ny >= Hn || list.some(o => o.x === nx && o.y === ny)) return;
+      const found = list.filter(o => Math.abs(o.x - nx) + Math.abs(o.y - ny) === 1).map(o => o.i);
+      const ns = Object.assign({}, s.seen); ns[m.id] = Array.from(new Set(seen.concat(found)));
+      set({ px: nx, py: ny, seen: ns });
+    };
+    const cube = (x, y, h, col, glow, pad) => ({
+      wrap: 'position: absolute; left: ' + (x * T + pad) + 'px; top: ' + (y * T + pad) + 'px; width: ' + (T - 2 * pad) + 'px; height: ' + (T - 2 * pad) + 'px; transform-style: preserve-3d; transition: left .15s, top .15s',
+      top: 'position: absolute; inset: 0; transform: translateZ(' + h + 'px); background: ' + col + '; display: flex; align-items: center; justify-content: center; font-family: monospace; font-weight: 700; font-size: 12px; color: #0b0e1a; ' + (glow ? 'box-shadow: 0 0 0 4px #ffffff, 0 0 24px 6px ' + col : ''),
+      front: 'position: absolute; left: 0; top: 100%; width: 100%; height: ' + h + 'px; transform-origin: top; transform: rotateX(90deg); background: ' + col + '; filter: brightness(.55)',
+      side: 'position: absolute; top: 0; left: 100%; width: ' + h + 'px; height: 100%; transform-origin: left; transform: rotateY(-90deg); background: ' + col + '; filter: brightness(.75)'
+    });
+    const xp = done.length * 125;
+    const base = 'width: 100%; text-align: left; padding: 14px 16px; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 1.5; cursor: pointer; color: #e6e9f5; ';
+    return {
+      isTitle: s.screen === 'title', inGame: s.screen !== 'title',
+      isMap: s.screen === 'map', isRoom: s.screen === 'room', isMission: s.screen === 'mission', isDone: s.screen === 'done',
+      showInv: s.inv, level: 1 + Math.floor(done.length / 2), xp, cleared: done.length,
+      xpBar: 'height: 100%; background: #39ff88; width: ' + (xp / 10) + '%',
+      start: () => set({ screen: 'map' }),
+      goMap: () => set({ screen: done.length === 8 ? 'done' : 'map', picked: null }),
+      toggleInv: () => set({ inv: !s.inv }),
+      restart: () => set({ screen: 'title', done: [], picked: null, id: null }),
+      stations: M.map(x => { const c = done.indexOf(x.id) > -1; return { ...x, badge: c ? 'CLEARED' : '+125 XP',
+        open: () => set({ screen: 'room', id: x.id, picked: c ? x.ok : null, px: 0, py: 5 }),
+        style: 'min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 16px; border-radius: 4px; cursor: pointer; font-family: inherit; color: ' + (c ? '#39ff88' : '#9aa6c4') + '; background: ' + (c ? '#0d2a1f' : '#161b30') + '; border: 3px solid ' + (c ? '#39ff88' : '#2b3252') }; }),
+      planeStyle: 'position: relative; width: ' + (W * T) + 'px; height: ' + (Hn * T) + 'px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); background-color: #141a30; background-image: linear-gradient(#232b4d 2px, transparent 2px), linear-gradient(90deg, #232b4d 2px, transparent 2px); background-size: ' + T + 'px ' + T + 'px; box-shadow: 0 0 0 6px #2b3252',
+      wallBack: 'position: absolute; left: 0; top: -110px; width: ' + (W * T) + 'px; height: 110px; transform-origin: bottom; transform: rotateX(-90deg); background: #1c2342; border-bottom: 4px solid #4cc9f0; display: flex; align-items: center; justify-content: center; color: #4cc9f0; font-family: monospace; font-weight: 700; font-size: 18px; letter-spacing: 4px',
+      wallLeft: 'position: absolute; top: 0; left: -110px; width: 110px; height: ' + (Hn * T) + 'px; transform-origin: right; transform: rotateY(90deg); background: #161c36; border-right: 4px solid #4cc9f0',
+      objs: list.map(o => cube(o.x, o.y, 46, o.color, near && near.i === o.i, 6)).map((c, i) => Object.assign(c, { code: list[i].code })),
+      player: cube(s.px, s.py, 30, '#f2f5ff', false, 18),
+      near: near || {}, hasNear: !!near, noNear: !near,
+      seenCount: seen.length, objCount: list.length,
+      legend: list.map(o => ({ name: seen.indexOf(o.i) > -1 ? o.skill : '??? ' + o.name, mark: seen.indexOf(o.i) > -1 ? '[x]' : '[ ]', color: seen.indexOf(o.i) > -1 ? '#39ff88' : '#9aa6c4' })),
+      up: () => move(0, -1), down: () => move(0, 1), left: () => move(-1, 0), right: () => move(1, 0),
+      onKey: (e) => { const k = { ArrowUp:[0,-1], w:[0,-1], W:[0,-1], ArrowDown:[0,1], s:[0,1], S:[0,1], ArrowLeft:[-1,0], a:[-1,0], A:[-1,0], ArrowRight:[1,0], d:[1,0], D:[1,0] }[e.key]; if (k) { e.preventDefault(); move(k[0], k[1]); } },
+      toMission: () => set({ screen: 'mission' }),
+      m, solved, notSolved: !solved, wrong: s.picked !== null && s.picked !== m.ok,
+      opts: m.a.map((text, i) => ({ text,
+        pick: () => { if (solved) return; const nd = (i === m.ok && done.indexOf(m.id) < 0) ? done.concat(m.id) : done; set({ picked: i, done: nd }); },
+        style: base + (solved && i === m.ok ? 'background: #0d2a1f; border: 3px solid #39ff88' : (s.picked === i ? 'background: #2a1216; border: 3px solid #ff6b6b' : 'background: #0b0e1a; border: 3px solid #2b3252')) })),
+      skills: [['Embedded C / C++',90],['BLE, LoRa, Wi-Fi',85],['Board bring-up',80],['Schematic + PCB review',75],['3D CAD',70],['Edge AI',65],['Embedded Linux',55]].map(([name, v]) => ({ name, bar: 'height: 100%; background: #ffb340; width: ' + v + '%' })),
+      tools: ['nRF52840','ESP32','STM32','i.MX8M','FreeRTOS','KiCad','Fusion 360','FreeCAD','Yocto']
+    };
+  }
+}
+</script>
+</body>
+</html>

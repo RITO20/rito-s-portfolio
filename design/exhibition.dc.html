@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Diptadip Barai Exhibition - first-person portfolio</title>
+<script src="./support.js"></script>
+<script src="/_blob/708459dda40175900cd1f546a8950fdf"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07090f}
+a{color:#ffb340}a:hover{color:#ffd28a}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #07090f; color: #e8ecf6; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; box-sizing: border-box; padding: 16px">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #f4f6fb">Diptadip Barai · The Hardware Exhibition</h1>
+<div style="color: #9aa3ba; font-size: 13px">Embedded firmware &amp; hardware engineer · Kolkata · open to remote</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="padding: 8px 12px; border: 1px solid #2a3150; border-radius: 999px; color: #9fe8b8; font-size: 13px">Booths read {{visitedCount}} / 8</span>
+<a href="#" style="padding: 9px 13px; border: 1px solid #ffb340; border-radius: 6px; text-decoration: none">Resume.pdf</a>
+<a href="https://github.com/RITO20" style="padding: 9px 13px; border: 1px solid #2a3150; border-radius: 6px; color: #e8ecf6; text-decoration: none">GitHub</a>
+<a href="https://www.linkedin.com/in/diptadip-baral-36af74211" style="padding: 9px 13px; border: 1px solid #2a3150; border-radius: 6px; color: #e8ecf6; text-decoration: none">LinkedIn</a>
+</div>
+</header>
+
+<div ref="{{setWrap}}" tabIndex="0" onKeyDown="{{onKeyDown}}" onKeyUp="{{onKeyUp}}" onMouseDown="{{onDown}}" onMouseMove="{{onMove}}" onMouseUp="{{onUp}}" onMouseLeave="{{onUp}}" aria-label="3D exhibition hall. Walk with W A S D or arrow keys, drag to look, click a signboard to read it." style="position: relative; height: 660px; border-radius: 12px; overflow: hidden; border: 1px solid #2a3150; outline: none; background: #0b0f1c; cursor: grab">
+<canvas ref="{{setCanvas}}" style="display: block; width: 100%; height: 100%"></canvas>
+
+<div style="position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid rgba(255,255,255,.7); border-radius: 50%; pointer-events: none"></div>
+
+<div style="position: absolute; left: 16px; bottom: 16px; padding: 10px 12px; border-radius: 8px; background: rgba(7,9,15,.78); color: #c9d0e3; font-size: 12px; line-height: 1.6; pointer-events: none">W A S D / arrows: walk · drag: look · click a signboard: read</div>
+
+<div style="position: absolute; right: 16px; bottom: 16px; display: grid; grid-template-columns: repeat(3, 48px); gap: 6px">
+<span></span><button onClick="{{stepF}}" aria-label="Step forward" style="height: 46px; border-radius: 8px; border: 1px solid #4cc9f0; background: rgba(12,18,34,.85); color: #e8ecf6; cursor: pointer">&#9650;</button><span></span>
+<button onClick="{{turnL}}" aria-label="Turn left" style="height: 46px; border-radius: 8px; border: 1px solid #4cc9f0; background: rgba(12,18,34,.85); color: #e8ecf6; cursor: pointer">&#8630;</button>
+<button onClick="{{stepB}}" aria-label="Step back" style="height: 46px; border-radius: 8px; border: 1px solid #4cc9f0; background: rgba(12,18,34,.85); color: #e8ecf6; cursor: pointer">&#9660;</button>
+<button onClick="{{turnR}}" aria-label="Turn right" style="height: 46px; border-radius: 8px; border: 1px solid #4cc9f0; background: rgba(12,18,34,.85); color: #e8ecf6; cursor: pointer">&#8631;</button>
+</div>
+
+<sc-if value="{{showIntro}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; background: rgba(7,9,15,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 24px">
+<div style="color: #ffb340; font-size: 12px; letter-spacing: 3px">NOW OPEN · ENTRY FREE</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; color: #f4f6fb; max-width: 760px; line-height: 1.15">Walk through 3 years of embedded engineering</h2>
+<p style="margin: 0; max-width: 560px; color: #c9d0e3; line-height: 1.7">Eight booths, eight real projects: firmware, wireless, board bring-up, industrial IoT and edge AI. Walk up to any booth and click its signboard to read what I built.</p>
+<button onClick="{{enter}}" style="padding: 14px 26px; border-radius: 8px; border: none; background: #ffb340; color: #07090f; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700; cursor: pointer">Enter the hall</button>
+</div>
+</sc-if>
+
+<sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 16px; right: 16px; bottom: 16px; width: min(420px, calc(100% - 32px)); overflow: auto; box-sizing: border-box; border-radius: 12px; background: rgba(10,13,24,.95); border: 1px solid {{b.color}}; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-size: 12px; color: {{b.color}}">BOOTH {{b.no}} · {{b.kind}}</span><button onClick="{{close}}" aria-label="Close signboard" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #2a3150; background: transparent; color: #e8ecf6; cursor: pointer; font-size: 16px">&#10005;</button></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #f4f6fb; line-height: 1.2">{{b.title}}</h3>
+<p style="margin: 0; line-height: 1.7; color: #c9d0e3">{{b.body}}</p>
+<div style="font-size: 12px; color: #9aa3ba">WHAT I DID</div>
+<sc-for list="{{b.did}}" as="d" hint-placeholder-count="3">
+<div style="display: flex; gap: 10px; line-height: 1.6"><span style="color: {{b.color}}">&#9632;</span><span>{{d}}</span></div>
+</sc-for>
+<div style="font-size: 12px; color: #9aa3ba">SKILLS ON SHOW</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{b.tags}}" as="t" hint-placeholder-count="4"><span style="padding: 5px 9px; border-radius: 4px; background: #161c32; font-size: 12px">{{t}}</span></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; color: #9aa3ba; font-size: 13px">
+<span>Exit through the gift shop: <a href="mailto:diptadipbaral20@gmail.com">diptadipbaral20@gmail.com</a></span>
+<span>IEEE EDKCON 2026 · Scopus 2024 · Software copyright SW-20154/2025 · Best Project Award 2024</span>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const BOOTHS = [
+  { no:1, kind:'WORK · EzeRx Health Tech', color:'#39ff88', sign:'BLE IMAGE LINK', prop:'device', title:'BLE image transfer for a medical device', body:'Camera images travel from a medical device to a phone app over Bluetooth Low Energy, and a corrupted transfer is caught instead of silently accepted.', did:['Wrote C firmware on nRF52840 and ESP32-S3','Designed chunk framing with CRC16 per chunk','Added a JPEG integrity check before accepting an image'], tags:['C','nRF52840','ESP32-S3','BLE','SPI / I2C / UART'] },
+  { no:2, kind:'WORK · EzeRx Health Tech', color:'#4cc9f0', sign:'OV5640 TUNING', prop:'camera', title:'Register-level camera tuning', body:'Brought the OV5640 sensor to consistent image quality across every unit off the line.', did:['Locked auto white balance','Tuned the gamma curve and colour correction matrix','Calibrated each unit individually'], tags:['OV5640','Sensor registers','Calibration'] },
+  { no:3, kind:'WORK · EzeRx Health Tech', color:'#c792ea', sign:'i.MX8M BRING-UP', prop:'board', title:'Custom i.MX8M Mini board bring-up', body:'Supported bring-up of a custom quad-core ARM Cortex-A53 + M4 board running Embedded Linux.', did:['Set up the Yocto and devtool build','Reviewed pinout and device tree against the schematic','Worked on the schematic and reviewed the PCB for LPDDR4 length, timing and latency matching'], tags:['i.MX8M Mini','Yocto','Device Tree','LPDDR4 review'] },
+  { no:4, kind:'WORK · HOMET Solutions', color:'#ffb340', sign:'INDUSTRIAL IoT', prop:'cabinet', title:'Industrial automation and IoT', body:'Firmware and links that brought legacy factory equipment online.', did:['Built firmware on STM32, ESP32 and AVR','Wired links over UART, CAN, RS232, RS485, Ethernet and LoRa','Raspberry Pi gateways with cloud connectivity'], tags:['STM32','CAN','RS485','Raspberry Pi'] },
+  { no:5, kind:'PROJECT · College', color:'#9fe870', sign:'LoRaWAN FARM NET', prop:'antenna', title:'LoRaWAN crop health network', body:'A long-range sensor network for farms and greenhouses with a dashboard that keeps working offline.', did:['LoRaWAN nodes with RH20M301 and SX1278','pH, TDS, soil moisture, load cell and DHT11 sensors','Raspberry Pi dashboard, KNN health prediction, 30-day local storage'], tags:['LoRaWAN','SX1278','Python','KNN'] },
+  { no:6, kind:'PROJECT · Personal', color:'#ff7ab6', sign:'TINYML VISION', prop:'camera', title:'On-device object detection on ESP32-CAM', body:'An end-to-end pipeline from dataset to microcontroller, built in plain TensorFlow without Edge Impulse.', did:['Curated COCO data with FiftyOne','Trained a FOMO model sized for ESP32 memory','Deployed with TensorFlow Lite Micro'], tags:['TensorFlow','TFLM','FOMO','QAT'] },
+  { no:7, kind:'PROJECT · Personal (GitHub)', color:'#4cc9f0', sign:'HOLO DISPLAY', prop:'screen', title:'ESP32-C3 sensor display + OctoPrint dashboard', body:'My own board and enclosure that shows live motion data and 3D printer status on a small TFT.', did:['Wrote a software-SPI display driver when hardware SPI failed','Designed the schematic and PCB in KiCad, enclosure in FreeCAD','Built a Wi-Fi OctoPrint status dashboard'], tags:['ESP32-C3','KiCad','FreeCAD','Fusion 360'] },
+  { no:8, kind:'PROJECT · Personal', color:'#ff9f5a', sign:'TURBOFAN HEALTH', prop:'engine', title:'Turbofan sensor fault detection', body:'Fault detection and isolation on jet engine sensor telemetry (NASA C-MAPSS), designed to run on the edge.', did:['LSTM models for fault detection and isolation','Random Forest red / yellow / green alerts','Built for offline, local inference'], tags:['LSTM','Random Forest','TensorFlow'] }
+];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { intro: true, open: null, visited: [] }; this.keys = {}; this.yaw = 0; this.pitch = 0; this.drag = null; }
+  componentDidMount() { this.init(); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); if (this.ro) this.ro.disconnect(); if (this.renderer) this.renderer.dispose(); }
+  tex(lines, color, w, h, big) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = '#0d1222'; g.fillRect(0, 0, w, h); g.strokeStyle = color; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    lines.forEach((t, i) => { g.fillStyle = i === 0 ? color : '#e8ecf6'; g.font = (i === 0 ? 'bold ' + big : Math.round(big * 0.5)) + 'px monospace'; g.fillText(t, w / 2, h / 2 + (i - (lines.length - 1) / 2) * big * 1.2); });
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+  }
+  init() {
+    if (!window.THREE || !this.canvas || !this.wrap) return;
+    const T = THREE, r = new T.WebGLRenderer({ canvas: this.canvas, antialias: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); this.renderer = r;
+    const scene = new T.Scene(); scene.background = new T.Color('#0b0f1c'); scene.fog = new T.Fog('#0b0f1c', 18, 60);
+    const cam = new T.PerspectiveCamera(70, 1, 0.1, 100); cam.position.set(0, 1.65, 6); this.cam = cam;
+    scene.add(new T.HemisphereLight('#c8d4ff', '#1a1f33', 0.75));
+    const sun = new T.DirectionalLight('#ffffff', 0.5); sun.position.set(4, 10, 6); scene.add(sun);
+    const mat = (c, e) => new T.MeshStandardMaterial({ color: c, roughness: 0.7, metalness: 0.1, emissive: e || '#000000' });
+    const box = (w, h, d, m, x, y, z, parent) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); (parent || scene).add(o); return o; };
+    const L = 44;
+    box(16, 0.1, L + 12, mat('#151a2c'), 0, -0.05, -L / 2 + 4);
+    for (let z = 8; z > -L; z -= 4) box(4, 0.012, 0.06, mat('#ffb340', '#4a3305'), 0, 0.01, z);
+    box(0.3, 6, L + 12, mat('#11162a'), -8, 3, -L / 2 + 4); box(0.3, 6, L + 12, mat('#11162a'), 8, 3, -L / 2 + 4);
+    box(16, 6, 0.3, mat('#11162a'), 0, 3, -L + 2);
+    const welcome = new T.Mesh(new T.PlaneGeometry(9, 2.4), new T.MeshBasicMaterial({ map: this.tex(['DIPTADIP BARAI', 'EMBEDDED FIRMWARE & HARDWARE · 3 YEARS'], '#ffb340', 1536, 410, 120) }));
+    welcome.position.set(0, 4.2, -L + 2.2); scene.add(welcome);
+    this.signs = [];
+    BOOTHS.forEach((b, i) => {
+      const left = i % 2 === 0, z = -4 - Math.floor(i / 2) * 9.5, g = new T.Group();
+      g.position.set(left ? -5.4 : 5.4, 0, z); g.rotation.y = left ? Math.PI / 2 : -Math.PI / 2; scene.add(g);
+      const accent = new T.Color(b.color);
+      box(5.2, 0.25, 4, mat('#1c2340'), 0, 0.125, 0, g);
+      box(5.2, 3.6, 0.2, mat('#141a30'), 0, 1.8, -2, g);
+      box(5.2, 0.08, 0.22, mat(b.color, accent.clone().multiplyScalar(0.8)), 0, 3.62, -2, g);
+      const title = new T.Mesh(new T.PlaneGeometry(4.6, 1.15), new T.MeshBasicMaterial({ map: this.tex([b.sign, 'BOOTH ' + b.no], b.color, 1024, 256, 84) }));
+      title.position.set(0, 2.9, -1.88); g.add(title);
+      const light = new T.PointLight(b.color, 0.9, 7); light.position.set(0, 3, 0.5); g.add(light);
+      box(1.4, 0.9, 1.0, mat('#262e4d'), -1.1, 0.7, -0.6, g);
+      const pm = mat('#2b3356', accent.clone().multiplyScalar(0.35));
+      if (b.prop === 'device') { box(0.9, 0.12, 0.6, mat('#123d2c', accent.clone().multiplyScalar(0.3)), -1.1, 1.21, -0.6, g); box(0.18, 0.06, 0.18, mat('#0b0e1a'), -1.1, 1.3, -0.6, g); }
+      if (b.prop === 'camera') { box(0.5, 0.5, 0.5, pm, -1.1, 1.4, -0.6, g); const l = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.25, 24), mat('#0b0e1a')); l.rotation.x = Math.PI / 2; l.position.set(-1.1, 1.4, -0.28); g.add(l); }
+      if (b.prop === 'board') { box(1.1, 0.06, 0.8, mat('#0f4a32'), -1.1, 1.18, -0.6, g); box(0.35, 0.08, 0.35, mat('#222222'), -1.1, 1.25, -0.6, g); }
+      if (b.prop === 'cabinet') box(0.9, 1.6, 0.6, pm, -1.1, 1.95, -0.6, g);
+      if (b.prop === 'antenna') { const a = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 1.6, 8), mat('#cfd6e6')); a.position.set(-1.1, 1.95, -0.6); g.add(a); box(0.5, 0.3, 0.4, pm, -1.1, 1.3, -0.6, g); }
+      if (b.prop === 'screen') box(1.0, 0.65, 0.08, mat('#0d1222', accent.clone().multiplyScalar(0.5)), -1.1, 1.55, -0.6, g);
+      if (b.prop === 'engine') { const e = new T.Mesh(new T.CylinderGeometry(0.45, 0.35, 1.2, 24), pm); e.rotation.z = Math.PI / 2; e.position.set(-1.1, 1.6, -0.6); g.add(e); }
+      const pole = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 1.1, 8), mat('#3a4266')); pole.position.set(1.4, 0.8, 1.4); g.add(pole);
+      const sign = new T.Mesh(new T.PlaneGeometry(1.5, 1.0), new T.MeshBasicMaterial({ map: this.tex(['READ ME', b.sign, 'click to open'], b.color, 600, 400, 64) }));
+      sign.position.set(1.4, 1.55, 1.45); sign.rotation.x = -0.25; sign.userData.booth = i; g.add(sign); this.signs.push(sign);
+    });
+    this.scene = scene; this.ray = new T.Raycaster(); this.clock = new T.Clock();
+    const fit = () => { const w = this.wrap.clientWidth, h = this.wrap.clientHeight; if (!w || !h) return; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    this.ro = new ResizeObserver(fit); this.ro.observe(this.wrap); fit();
+    const loop = () => { this.raf = requestAnimationFrame(loop); this.step(Math.min(this.clock.getDelta(), 0.05)); r.render(scene, cam); };
+    loop();
+  }
+  step(dt) {
+    const k = this.keys, sp = 4.2 * dt; let f = 0, s = 0;
+    if (k.w || k.arrowup) f += 1; if (k.s || k.arrowdown) f -= 1; if (k.a) s -= 1; if (k.d) s += 1;
+    if (k.arrowleft) this.yaw += 1.8 * dt; if (k.arrowright) this.yaw -= 1.8 * dt;
+    this.walk(f * sp, s * sp);
+  }
+  walk(f, s) {
+    const c = this.cam; if (!c) return;
+    const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
+    c.position.x = Math.max(-3.4, Math.min(3.4, c.position.x - sin * f + cos * s));
+    c.position.z = Math.max(-40, Math.min(7, c.position.z - cos * f - sin * s));
+    c.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+  }
+  pick(e) {
+    if (!this.signs || !this.wrap) return;
+    const rc = this.wrap.getBoundingClientRect();
+    const v = new THREE.Vector2(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+    this.ray.setFromCamera(v, this.cam); const hit = this.ray.intersectObjects(this.signs)[0];
+    if (hit && hit.distance < 9) { const i = hit.object.userData.booth; const vis = this.state.visited.indexOf(i) > -1 ? this.state.visited : this.state.visited.concat(i); this.setState({ open: i, visited: vis }); }
+  }
+  renderVals() {
+    const s = this.state, b = s.open === null ? BOOTHS[0] : BOOTHS[s.open];
+    return {
+      setCanvas: (el) => { this.canvas = el; }, setWrap: (el) => { this.wrap = el; },
+      showIntro: s.intro, hasOpen: s.open !== null, b, visitedCount: s.visited.length,
+      enter: () => { this.setState({ intro: false }); if (this.wrap) this.wrap.focus(); },
+      close: () => { this.setState({ open: null }); if (this.wrap) this.wrap.focus(); },
+      onKeyDown: (e) => { const key = e.key.toLowerCase(); if (['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].indexOf(key) > -1) { e.preventDefault(); this.keys[key] = true; } if (key === 'escape') this.setState({ open: null }); },
+      onKeyUp: (e) => { this.keys[e.key.toLowerCase()] = false; },
+      onDown: (e) => { if (e.target !== this.canvas) return; this.drag = { x: e.clientX, y: e.clientY, moved: 0 }; },
+      onMove: (e) => { const d = this.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY; d.moved += Math.abs(dx) + Math.abs(dy); this.yaw -= dx * 0.005; this.pitch = Math.max(-0.6, Math.min(0.6, this.pitch - dy * 0.004)); this.walk(0, 0); },
+      onUp: (e) => { const d = this.drag; this.drag = null; if (d && d.moved < 6 && e.type === 'mouseup' && !s.intro && e.target === this.canvas) this.pick(e); },
+      stepF: () => this.walk(1.2, 0), stepB: () => this.walk(-1.2, 0),
+      turnL: () => { this.yaw += 0.35; this.walk(0, 0); }, turnR: () => { this.yaw -= 0.35; this.walk(0, 0); }
+    };
+  }
+}
+</script>
+</body>
+</html>

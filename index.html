@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diptadip Barai · The Hardware Exhibition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1>Diptadip Barai · The Hardware Exhibition</h1>
+      <div class="sub">Embedded firmware &amp; hardware engineer · Kolkata · open to remote</div>
+    </div>
+    <nav class="links">
+      <span class="pill" id="visited">Booths read 0 / 8</span>
+      <a class="btn accent" href="#">Resume.pdf</a>
+      <a class="btn" href="https://github.com/RITO20">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/diptadip-baral-36af74211">LinkedIn</a>
+    </nav>
+  </header>
+
+  <div class="stage" id="stage" tabindex="0" aria-label="3D exhibition hall. Walk with W A S D or arrow keys, drag to look, click a signboard to read it.">
+    <canvas id="scene"></canvas>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div class="hint">W A S D / arrows: walk · drag: look · click a signboard: read</div>
+    <div class="pad">
+      <span></span><button id="stepF" aria-label="Step forward">&#9650;</button><span></span>
+      <button id="turnL" aria-label="Turn left">&#8630;</button>
+      <button id="stepB" aria-label="Step back">&#9660;</button>
+      <button id="turnR" aria-label="Turn right">&#8631;</button>
+    </div>
+
+    <div class="intro" id="intro">
+      <div class="kicker">NOW OPEN · ENTRY FREE</div>
+      <h2>Walk through 3 years of embedded engineering</h2>
+      <p>Eight booths, eight real projects: firmware, wireless, board bring-up, industrial IoT and edge AI. Walk up to any booth and click its signboard to read what I built.</p>
+      <button id="enter">Enter the hall</button>
+    </div>
+
+    <aside class="card" id="card" hidden>
+      <div class="card-head"><span id="cardMeta"></span><button id="close" aria-label="Close signboard">&#10005;</button></div>
+      <h3 id="cardTitle"></h3>
+      <p id="cardBody"></p>
+      <div class="label">WHAT I DID</div>
+      <ul id="cardDid"></ul>
+      <div class="label">SKILLS ON SHOW</div>
+      <div class="tags" id="cardTags"></div>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>Exit through the gift shop: <a href="mailto:diptadipbaral20@gmail.com">diptadipbaral20@gmail.com</a></span>
+    <span>IEEE EDKCON 2026 · Scopus 2024 · Software copyright SW-20154/2025 · Best Project Award 2024</span>
+  </footer>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="booths.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
